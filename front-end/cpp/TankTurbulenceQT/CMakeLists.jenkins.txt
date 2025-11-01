@@ -1,0 +1,113 @@
+cmake_minimum_required(VERSION 3.16)
+project(TankTurbulence LANGUAGES CXX)
+
+# 设置 vcpkg 工具链（必须在 project() 之前）
+set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_SOURCE_DIR}/vcpkg/scripts/buildsystems/vcpkg.cmake"
+    CACHE STRING "Vcpkg toolchain file")
+list(APPEND CMAKE_PREFIX_PATH "${CMAKE_CURRENT_SOURCE_DIR}/vcpkg/installed/x64-linux-dynamic")
+# 标准设置
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_SKIP_RPATH TRUE)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+
+# 项目名称
+project(TankTurbulence LANGUAGES CXX)
+
+# 查找 Qt6
+find_package(Qt6 6.8 REQUIRED COMPONENTS
+    Widgets
+    Gui
+    LinguistTools
+    Network
+)
+
+# 手动查找 fontconfig
+find_path(FONTCONFIG_INCLUDE_DIR
+    NAMES fontconfig/fontconfig.h
+    PATHS "${CMAKE_CURRENT_SOURCE_DIR}/vcpkg/installed/x64-linux/include"
+    NO_DEFAULT_PATH
+    REQUIRED
+)
+
+find_library(FONTCONFIG_LIBRARY
+    NAMES fontconfig
+    PATHS "${CMAKE_CURRENT_SOURCE_DIR}/vcpkg/installed/x64-linux/lib"
+    NO_DEFAULT_PATH
+    REQUIRED
+)
+
+# 创建自定义目标
+add_library(fontconfig::fontconfig UNKNOWN IMPORTED)
+set_target_properties(fontconfig::fontconfig PROPERTIES
+    IMPORTED_LOCATION "${FONTCONFIG_LIBRARY}"
+    INTERFACE_INCLUDE_DIRECTORIES "${FONTCONFIG_INCLUDE_DIR}"
+)
+
+# 查找 expat
+find_package(expat CONFIG REQUIRED)
+find_package(freetype CONFIG REQUIRED)
+# 添加可执行文件
+set(TS_FILES TankTurbulence_zh_CN.ts)
+# 定义资源文件（新增）
+set(RESOURCE_FILES resource.qrc)
+qt_add_executable(TankTurbulence MANUAL_FINALIZATION
+    	main.cpp
+        mainwindow.cpp
+        mainwindow.h
+        mainwindow.ui
+        ${TS_FILES}
+    	mainmenu.h
+        mainmenu.cpp
+        tankselection.cpp
+        tankselection.h
+        gameshop.cpp
+        gameshop.h
+        leaderboard.h
+        leaderboard.cpp
+        tank.h
+        tank.cpp
+        bullet.h
+        bullet.cpp
+        wall.h
+        wall.cpp
+        gameinterface.h
+        gameinterface.cpp
+        explosion.h
+        explosion.cpp
+        GenerateMap.hpp
+        ${RESOURCE_FILES} # 引入资源文件（新增）
+        patternselect.h
+        patternselect.cpp  
+        doubleIDinput.cpp
+        doubleIDinput.h
+        singleIDinput.cpp
+        singleIDinput.h
+)
+
+# 设置翻译文件处理
+qt_add_translation(QM_FILES ${TS_FILES})
+add_custom_target(translations ALL DEPENDS ${QM_FILES})
+
+# 链接库
+target_link_libraries(TankTurbulence PRIVATE
+    Qt6::Widgets
+    Qt6::Gui
+    Qt6::Network
+    fontconfig::fontconfig  # 自定义的目标
+    Freetype::Freetype
+    Threads::Threads
+    expat::expat
+)
+
+# 添加包含目录
+target_include_directories(TankTurbulence PRIVATE
+    "${FONTCONFIG_INCLUDE_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/vcpkg/installed/x64-linux/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+)
+qt_add_resources(TankTurbulence ${RESOURCE_FILES})
+qt_finalize_executable(TankTurbulence)

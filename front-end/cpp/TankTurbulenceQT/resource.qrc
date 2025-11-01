@@ -1,0 +1,80 @@
+<RCC>
+    <qresource prefix="/images">
+        <file alias="gamemenuback">../../../Resource/GamePic/Gamemenu/back.png</file>
+        <file alias="begin1">../../../Resource/GamePic/Gamemenu/begin10.png</file>
+        <file alias="begin2">../../../Resource/GamePic/Gamemenu/begin20.png</file>
+        <file alias="begin3">../../../Resource/GamePic/Gamemenu/begin30.png</file>
+        <file alias="rank1">../../../Resource/GamePic/Gamemenu/rank10.png</file>
+        <file alias="rank2">../../../Resource/GamePic/Gamemenu/rank20.png</file>
+        <file alias="rank3">../../../Resource/GamePic/Gamemenu/rank30.png</file>
+        <file alias="shop1">../../../Resource/GamePic/Gamemenu/shop10.png</file>
+        <file alias="shop2">../../../Resource/GamePic/Gamemenu/shop20.png</file>
+        <file alias="shop3">../../../Resource/GamePic/Gamemenu/shop30.png</file>
+        <file alias="danren1">../../../Resource/GamePic/Game_Player_Num/danren1.png</file>
+        <file alias="danren2">../../../Resource/GamePic/Game_Player_Num/danren2.png</file>
+        <file alias="danren3">../../../Resource/GamePic/Game_Player_Num/danren3.png</file>
+        <file alias="shuangren1">../../../Resource/GamePic/Game_Player_Num/shuangren1.png</file>
+        <file alias="shuangren2">../../../Resource/GamePic/Game_Player_Num/shuangren2.png</file>
+        <file alias="shuangren3">../../../Resource/GamePic/Game_Player_Num/shuangren3.png</file>
+        <file alias="patternback">../../../Resource/GamePic/Game_Player_Num/beginselect.png</file>
+        <file alias="tankselectback">../../../Resource/GamePic/tankselection1.png</file>
+        <file alias="inputback">../../../Resource/GamePic/Game_Player_Num/back.png</file>
+        <file alias="input1">../../../Resource/GamePic/Game_Player_Num/setname1.png</file>
+        <file alias="input2">../../../Resource/GamePic/Game_Player_Num/setname2.png</file>
+        <file alias="next">../../../Resource/GamePic/buttom/next.png</file>
+        <file alias="next1">../../../Resource/GamePic/buttom/next1.png</file>
+        <file alias="next2">../../../Resource/GamePic/buttom/next2.png</file>
+        <file alias="back1">../../../Resource/GamePic/Gameshop/back1.png</file>
+        <file alias="back2">../../../Resource/GamePic/Gameshop/back2.png</file>
+        <file alias="back3">../../../Resource/GamePic/Gameshop/back3.png</file>
+        <file alias="shopback">../../../Resource/GamePic/Gameshop/background.png</file>
+        <file alias="buy1">../../../Resource/GamePic/Gameshop/buy1.png</file>
+        <file alias="buy2">../../../Resource/GamePic/Gameshop/buy2.png</file>
+        <file alias="buy3">../../../Resource/GamePic/Gameshop/buy3.png</file>
+        <file alias="change">../../../Resource/GamePic/Gameshop/change.png</file>
+        <file alias="show">../../../Resource/GamePic/Gameshop/goodsshow.png</file>
+        <file alias="interfaceback">../../../Resource/GamePic/GameInterface/back.png</file>
+        <file alias="interfacesnowback">../../../Resource/GamePic/GameInterface/snowback.png</file>
+
+        <file alias="bullet">../../../Resource/GamePic/GameInterface/bullet2.png</file>
+        <file alias="wall">../../../Resource/GamePic/GameInterface/wall.png</file>
+        <file alias="edge">../../../Resource/GamePic/GameInterface/edge.png</file>
+        <file alias="snowwall">../../../Resource/GamePic/GameInterface/snowwall.png</file>
+        <file alias="balanced">../../../Resource/GamePic/GameInterface/balanced-tank.png</file>
+        <file alias="light">../../../Resource/GamePic/GameInterface/light-tank.png</file>
+        <file alias="heavy">../../../Resource/GamePic/GameInterface/heavy-tank.png</file>
+        <file alias="rankback">../../../Resource/GamePic/GameRank/back.png</file>
+        <file alias="leaderboard">../../../Resource/GamePic/GameRank/rank.png</file>
+        <file alias="boardback">../../../Resource/GamePic/GameRank/leaderboard.png</file>
+        <file alias="boom1">../../../Resource/GamePic/Explosion/boom1 (1).png</file>
+        <file alias="boom2">../../../Resource/GamePic/Explosion/boom2 (1).png</file>
+        <file alias="boom3">../../../Resource/GamePic/Explosion/boom3 (1).png</file>
+        <file alias="boom4">../../../Resource/GamePic/Explosion/boom4 (1).png</file>
+        <file alias="boom5">../../../Resource/GamePic/Explosion/boom5 (1).png</file>
+        <file alias="boom6">../../../Resource/GamePic/Explosion/boom6 (1).png</file>
+        <file alias="boom7">../../../Resource/GamePic/Explosion/boom7 (1).png</file>
+
+        <file alias="desertSkin">../../../Resource/GamePic/Gameshop/dessert.png</file>
+        <file alias="jungleSkin">../../../Resource/GamePic/Gameshop/jungle.png</file>
+        <file alias="snowSkin">../../../Resource/GamePic/Gameshop/snowman.png</file>
+        <file alias="card">../../../Resource/GamePic/Gameshop/jifen.png</file>
+        <file alias="accelerator">../../../Resource/GamePic/Gameshop/speed.png</file>
+        <file alias="shield">../../../Resource/GamePic/Gameshop/shield.png</file>
+        <file alias="desert">../../../Resource/GamePic/Gameshop/shamofeng.png</file>
+        <file alias="jungle">../../../Resource/GamePic/Gameshop/conglinfeng.png</file>
+        <file alias="snow">../../../Resource/GamePic/Gameshop/xuedifeng.png</file>
+
+    </qresource>
+    <qresource prefix="/sounds">
+        <file alias = "MainMenu-bgm">../../../Resource/music/bgm/MainMenu.wav</file>
+        <file alias = "Merchant-bgm">../../../Resource/music/bgm/Merchant.wav</file>
+        <file alias = "Forest-bgm">../../../Resource/music/bgm/ForestBattle.wav</file>
+        <file alias = "Snow-bgm">../../../Resource/music/bgm/SnowBattle.wav</file>
+        <file alias = "Leaderboard-bgm">../../../Resource/music/bgm/LeaderBoard.wav</file>
+        <file alias = "Selection-bgm">../../../Resource/music/bgm/Selection.wav</file>
+        <file alias = "Attacked-se">../../../Resource/music/sound_effect/be_attacked.wav</file>
+        <file alias = "Boom-se">../../../Resource/music/sound_effect/boom.wav</file>
+        <file alias = "Shoot-se">../../../Resource/music/sound_effect/shoot.wav</file>
+        <file alias = "Bounce-se">../../../Resource/music/sound_effect/boom.wav</file>
+    </qresource>
+</RCC>

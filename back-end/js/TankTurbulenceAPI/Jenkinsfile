@@ -1,0 +1,116 @@
+pipeline {
+    agent any
+    environment {
+        APP_PORT = '3000'
+        APP_DIR = 'back-end/cpp/TankTurbulenceAPI'
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'http://whucsgitlab.whu.edu.cn/Fyw/tank-turbulence.git/'
+                sh """
+                    echo "=== 仓库内容 ==="
+                    ls -la
+                    echo "=== 后端代码目录 ==="
+                    ls -la ${APP_DIR}/
+                """
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                dir(APP_DIR) {
+                    sh 'npm install'
+                }
+            }
+        }
+
+        stage('Start Server') {
+            steps {
+                script {
+                    sh """
+                        pkill -f "node ${WORKSPACE}/${APP_DIR}/server.js" || true
+                        cd "${WORKSPACE}/${APP_DIR}"
+                        nohup node server.js > "${WORKSPACE}/server.log" 2>&1 &
+                        echo \$! > "${WORKSPACE}/server.pid"
+                        sleep 5
+                    """
+
+                    def retry = 3
+                    def waitTime = 5
+                    def healthy = false
+                    
+                    while (retry > 0 && !healthy) {
+                        def status = sh(
+                            script: "curl -s -o /dev/null -w '%{http_code}' --connect-timeout 2 http://localhost:${APP_PORT}/health || echo '000'",
+                            returnStdout: true
+                        ).trim()
+                        
+                        if (status == '200') {
+                            healthy = true
+                        } else {
+                            echo "⚠️ 健康检查失败 (剩余重试 ${retry-1} 次)，状态码: ${status}"
+                            sh "tail -n 10 ${WORKSPACE}/server.log"
+                            sleep waitTime
+                            retry--
+                        }
+                    }
+                    
+                    if (!healthy) {
+                        error("❌ 服务启动失败，请检查 ${WORKSPACE}/server.log")
+                    }
+                }
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                dir(APP_DIR) {
+                    sh '''
+                        echo "=== 安装 mochawesome ==="
+                        npm install --save-dev mochawesome
+
+                        echo "=== 当前工作目录 ==="
+                        pwd
+                        echo "=== 测试文件检查 ==="
+                        ls -la test/api.test.js
+                        echo "=== 依赖检查 ==="
+                        npm list mocha mochawesome
+                        
+                        npx mocha test/api.test.js --reporter mochawesome \
+                            --reporter-options reportDir=test-results,reportFilename=test-report \
+                            --full-trace
+                    '''
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'test-results/**/*', allowEmptyArchive: true
+                    junit testResults: 'test-results/*.xml', allowEmptyResults: true
+                }
+            }
+        }
+        
+        stage('Stop Server') {
+            steps {
+                script {
+                    sh '''
+                        if [ -f server.pid ]; then
+                            kill -9 $(cat server.pid) || true
+                            rm -f server.pid
+                        fi
+                        pkill -f "node server.js" || true
+                    '''
+                }
+            }
+        }
+    }
+    
+    post {
+        always {
+            archiveArtifacts artifacts: 'server.log', allowEmptyArchive: true
+            cleanWs()
+        }
+    }
+} 
